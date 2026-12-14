@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluator dashboard · Innovate BI</title>
+  <meta name="claude:search" content="An evaluator dashboard mockup for a demo EU grants portal in Bucharest and Ilfov. Evaluators see their assigned applications, status counts, deadlines, score divergence alerts and a filterable queue table. Teal sidebar app layout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="app">
+
+  <aside class="side" id="side">
+    <a class="brand brand--light" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#fff"/>
+        <rect x="9" y="21" width="5" height="10" rx="2" fill="#1BA3A0"/>
+        <rect x="17.5" y="15" width="5" height="16" rx="2" fill="#134B5F"/>
+        <rect x="26" y="9" width="5" height="22" rx="2" fill="#FF6B4A"/>
+      </svg>
+      <span class="brand-text"><strong>Innovate BI</strong><small>Evaluator portal</small></span>
+    </a>
+    <nav class="side-nav" aria-label="Evaluator">
+      <a href="evaluator-dashboard.html" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
+      <a href="evaluate.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>My evaluations <span class="badge">6</span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Clarifications <span class="badge badge--coral">3</span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg>Reconciliation</a>
+      <a href="evaluation.html#grid"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Scoring grid</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Reports</a>
+    </nav>
+    <div class="side-user">
+      <span class="avatar">EM</span>
+      <div><strong>Elena Marin</strong><small>Evaluator · Call PRBI/2026/P1</small></div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle side-toggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <div>
+        <h1>Good morning, Elena</h1>
+        <p class="muted-sm">Monday, 14 December 2026 · 4 evaluations due this week</p>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Search by SMIS code or applicant"></label>
+      <span class="demo-chip">Sample data</span>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><small>Assigned to me</small><strong>24</strong><span class="kpi__bar"><i style="width:100%"></i></span></div>
+      <div class="kpi"><small>In progress</small><strong>6</strong><span class="kpi__bar"><i style="width:25%"></i></span></div>
+      <div class="kpi kpi--coral"><small>Waiting for clarification</small><strong>3</strong><span class="kpi__bar"><i style="width:12.5%"></i></span></div>
+      <div class="kpi kpi--ok"><small>Submitted</small><strong>15</strong><span class="kpi__bar"><i style="width:62.5%"></i></span></div>
+      <div class="kpi kpi--dark"><small>My average score</small><strong>66.8</strong><span class="kpi__sub">Call average 64.2</span></div>
+    </section>
+
+    <div class="dash-grid">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>My queue</h2>
+          <div class="seg" role="tablist" id="filters">
+            <button type="button" aria-selected="true" data-f="all">All</button>
+            <button type="button" aria-selected="false" data-f="todo">Not started</button>
+            <button type="button" aria-selected="false" data-f="progress">In progress</button>
+            <button type="button" aria-selected="false" data-f="clar">Clarification</button>
+            <button type="button" aria-selected="false" data-f="done">Submitted</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="queue">
+            <thead><tr><th>Application</th><th>Grant</th><th>Status</th><th>Progress</th><th>My score</th><th>Due</th><th></th></tr></thead>
+            <tbody id="queue-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="dash-side">
+        <section class="panel">
+          <h2 class="panel__title">Due this week</h2>
+          <ul class="due" id="due"></ul>
+        </section>
+        <section class="panel panel--alert">
+          <h2 class="panel__title">Score gaps over 10 points</h2>
+          <p class="muted-sm">These files go to a third evaluator unless you revise after discussion.</p>
+          <div class="gap"><div><strong>BI-2026-0388</strong><small>Agri-sense Ilfov SRL</small></div><div class="gap__nums"><span>You 58</span><span>E2 71.5</span><b>13.5</b></div></div>
+          <div class="gap"><div><strong>BI-2026-0352</strong><small>Mobilis Labs SRL</small></div><div class="gap__nums"><span>You 80</span><span>E2 68</span><b>12</b></div></div>
+        </section>
+        <section class="panel">
+          <h2 class="panel__title">My submitted scores</h2>
+          <div class="hist" id="hist"></div>
+          <div class="hist__axis"><span>0</span><span>50 pass</span><span>100</span></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="assets/js/criteria.js"></script>
+  <script>
+  {
+    const rows = [
+      ['BI-2026-0417', 'MedTek Recovery SRL', 'Smart rehabilitation devices', 'Health', 148500, 'progress', 11, 'eval 65.8', '16 Dec'],
+      ['BI-2026-0421', 'Danubius Robotics SRL', 'Vision-guided sorting cell', 'Advanced materials', 150000, 'todo', 0, '', '18 Dec'],
+      ['BI-2026-0398', 'Pixel & Loom SRL', 'Digital textile pattern studio', 'Creative industries', 92000, 'clar', 14, '', '17 Dec'],
+      ['BI-2026-0409', 'GridWise Energy SRL', 'Microgrid controller for SMEs', 'Clean energy', 137800, 'progress', 6, '', '19 Dec'],
+      ['BI-2026-0388', 'Agri-sense Ilfov SRL', 'Soil sensor network', 'Agri-food tech', 74300, 'done', 18, '58', '—'],
+      ['BI-2026-0352', 'Mobilis Labs SRL', 'Last-mile e-cargo routing', 'Smart mobility', 120000, 'done', 18, '80', '—'],
+      ['BI-2026-0430', 'Securis Data SRL', 'Encrypted backup appliance', 'ICT & digital', 145000, 'todo', 0, '', '22 Dec'],
+      ['BI-2026-0366', 'BioNova Pharma SRL', 'Rapid allergen test kit', 'Health', 150000, 'clar', 9, '', '21 Dec'],
+      ['BI-2026-0341', 'Orbital Bits SRL', 'Satellite data API for insurers', 'Space & security', 110500, 'done', 18, '71', '—'],
+    ];
+    const st = { todo: ['Not started', 'st--todo'], progress: ['In progress', 'st--prog'], clar: ['Clarification', 'st--clar'], done: ['Submitted', 'st--done'] };
+    const eur = n => '€' + n.toLocaleString('en-GB');
+    const render = f => {
+      document.getElementById('queue-body').innerHTML = rows.filter(r => f === 'all' || r[5] === f).map(r => `
+        <tr>
+          <td><a class="app-id" href="evaluate.html">${r[0]}</a><div class="app-name">${esc(r[1])}</div><div class="muted-sm">${esc(r[2])} · ${r[3]}</div></td>
+          <td class="num">${eur(r[4])}</td>
+          <td><span class="st ${st[r[5]][1]}">${st[r[5]][0]}</span>${r[5] === 'todo' ? '<small class="need-coi">Sign declaration to start</small>' : ''}</td>
+          <td><span class="prog"><i style="width:${r[6] / 18 * 100}%"></i></span><small class="muted-sm">${r[6]}/18</small></td>
+          <td class="num">${r[7].startsWith('eval') ? '<span class="muted-sm">draft ' + r[7].slice(5) + '</span>' : (r[7] || '—')}</td>
+          <td class="nowrap">${r[8]}</td>
+          <td><a class="row-go" href="evaluate.html" aria-label="${r[5] === 'done' ? 'View' : 'Open'} ${r[0]}">→</a></td>
+        </tr>`).join('');
+    };
+    render('all');
+    const filters = document.getElementById('filters');
+    filters.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+      render(b.dataset.f);
+    });
+
+    document.getElementById('due').innerHTML = rows.filter(r => r[5] !== 'done').slice(0, 4).map(r => `
+      <li><span class="due__date"><b>${r[8].split(' ')[0]}</b>${r[8].split(' ')[1]}</span><div><strong>${r[0]}</strong><small>${esc(r[1])}</small></div><span class="st ${st[r[5]][1]}">${st[r[5]][0]}</span></li>`).join('');
+
+    const scores = [58, 80, 71, 66, 49, 73, 62, 77, 54, 69, 82, 60, 45, 71, 75];
+    const bins = Array.from({ length: 10 }, (_, i) => scores.filter(s => Math.floor(s / 10) === i).length);
+    const mx = Math.max(...bins);
+    document.getElementById('hist').innerHTML = bins.map((b, i) =>
+      `<span class="${i < 5 ? 'below' : ''}" style="height:${b / mx * 100}%" title="${i * 10}–${i * 10 + 9}: ${b}"></span>`).join('');
+
+    const t = document.querySelector('.side-toggle'), side = document.getElementById('side');
+    t.addEventListener('click', () => { const o = side.classList.toggle('is-open'); t.setAttribute('aria-expanded', o); });
+  }
+  </script>
+</body>
+</html>

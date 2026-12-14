@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluate BI-2026-0417 · Innovate BI</title>
+  <meta name="claude:search" content="An evaluation workspace mockup where a grant evaluator scores one application across 18 sub-criteria in four groups. The evaluator picks options, enters financial figures that compute points, writes justifications, flags clarifications and watches a live score summary against the 50-point pass mark. Teal sidebar app layout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="app">
+
+  <aside class="side" id="side">
+    <a class="brand brand--light" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#fff"/>
+        <rect x="9" y="21" width="5" height="10" rx="2" fill="#1BA3A0"/>
+        <rect x="17.5" y="15" width="5" height="16" rx="2" fill="#134B5F"/>
+        <rect x="26" y="9" width="5" height="22" rx="2" fill="#FF6B4A"/>
+      </svg>
+      <span class="brand-text"><strong>Innovate BI</strong><small>Evaluator portal</small></span>
+    </a>
+    <nav class="side-nav" aria-label="Evaluator">
+      <a href="evaluator-dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
+      <a href="evaluate.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>My evaluations <span class="badge">6</span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Clarifications <span class="badge badge--coral">3</span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg>Reconciliation</a>
+      <a href="evaluation.html#grid"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Scoring grid</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Reports</a>
+    </nav>
+    <div class="side-user">
+      <span class="avatar">EM</span>
+      <div><strong>Elena Marin</strong><small>Evaluator · Call PRBI/2026/P1</small></div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle side-toggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav class="crumbs crumbs--dark" aria-label="Breadcrumb"><a href="evaluator-dashboard.html">Dashboard</a><span>/</span><a href="evaluator-dashboard.html">My evaluations</a><span>/</span><span>BI-2026-0417</span></nav>
+      <span class="autosave" id="autosave" role="status"><i></i>All changes saved</span>
+      <span class="demo-chip">Sample data</span>
+    </header>
+
+    <section class="proj">
+      <div class="proj__main">
+        <div class="proj__tags"><span class="st st--prog">In progress</span><span class="chip chip--sm">Health</span><span class="muted-sm">SMIS 351904 · Evaluator 1 of 2 · Due 16 Dec</span></div>
+        <h1>Smart rehabilitation devices for home recovery</h1>
+        <p class="muted">MedTek Recovery SRL · CUI 41120877 · Sector 2, Bucharest</p>
+      </div>
+      <dl class="proj__facts">
+        <div><dt>Grant requested</dt><dd>€148,500</dd></div>
+        <div><dt>Eligible value</dt><dd>€148,500</dd></div>
+        <div><dt>Duration</dt><dd>18 months</dd></div>
+      </dl>
+      <div class="proj__actions">
+        <button class="btn btn--ghost" type="button" id="btn-clar">Request clarification</button>
+        <button class="btn btn--ghost" type="button" id="btn-save">Save draft</button>
+      </div>
+    </section>
+
+    <div class="coi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <p><strong>Conflict-of-interest and confidentiality declaration signed</strong> 12 Dec 2026, 09:14. You have no links to the applicant, its partners or suppliers.</p>
+      <a href="#" class="coi__link">Report a conflict</a>
+    </div>
+
+    <div class="ws">
+      <nav class="ws-nav" id="ws-nav" aria-label="Criteria"></nav>
+
+      <form class="ws-form" id="ws-form" novalidate></form>
+
+      <aside class="ws-sum">
+        <section class="panel sum">
+          <div class="sum__ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" stroke="#DCE8E7" stroke-width="11" fill="none"/>
+              <circle id="ring" cx="60" cy="60" r="50" stroke="#1BA3A0" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+              <line x1="60" y1="4" x2="60" y2="16" stroke="#FF6B4A" stroke-width="3" transform="rotate(180 60 60)"/>
+            </svg>
+            <div><strong id="total">0</strong><small>of 100</small></div>
+          </div>
+          <p class="sum__status" id="sum-status"></p>
+          <div id="sum-groups"></div>
+          <div class="sum__meta">
+            <div><small>Sub-criteria scored</small><b id="done-count">0 / 18</b></div>
+            <div><small>Clarifications</small><b id="clar-count">0</b></div>
+          </div>
+          <div class="sum__flags" id="flags"></div>
+          <button class="btn btn--primary btn--block" type="button" id="btn-submit">Submit evaluation</button>
+          <p class="sum__msg" id="submit-msg" role="status"></p>
+          <p class="sum__lock">Scores lock on <strong>16 Dec, 17:00</strong></p>
+          <p class="muted-sm sum__blind">Blind review: Evaluator 2’s scores stay hidden until you both submit.</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__title">Application documents</h2>
+          <ul class="docs">
+            <li><span class="doc-ic">PDF</span><div><strong>Application form</strong><small>v3 · 42 pages</small></div></li>
+            <li><span class="doc-ic">PDF</span><div><strong>Annex 7 · Business plan</strong><small>28 pages</small></div></li>
+            <li><span class="doc-ic doc-ic--x">XLS</span><div><strong>Annex 9 · Budget</strong><small>12 cost lines</small></div></li>
+            <li><span class="doc-ic">PDF</span><div><strong>Financial statements 2025</strong><small>Filed with ANAF</small></div></li>
+            <li><span class="doc-ic">PDF</span><div><strong>Annex 17 · Price offers</strong><small>9 offers</small></div></li>
+            <li><span class="doc-ic">PDF</span><div><strong>TRL test report</strong><small>Lab validation, TRL 6</small></div></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="assets/js/criteria.js"></script>
+  <script>
+  {
+    // Pre-filled draft so the page opens mid-evaluation.
+    const S = {
+      '1.1': { pick: 1, note: 'Main CAEN 2660 (electromedical equipment) is on the eligible list under Health; classified as high-tech services because the core deliverable is a monitoring service.' },
+      '1.2': { pick: 0, note: 'Indicators table: baseline 6, target 9 average employees, maintained for 3 years (Form §5.1).' },
+      '1.3': { pick: 1, note: 'Comparable devices exist in Germany and Italy; no Romanian producer identified (Business plan §2.3).' },
+      '2.1': { pick: 0, note: 'All 11 mandatory annexes uploaded, signed and complete.' },
+      '2.2': { pick: 0, note: 'Three letters of intent from clinics (Sector 2, Voluntari) plus competitor price comparison (Business plan §4).' },
+      '2.3': { pick: 1, note: 'Lab validation report dated Sep 2026 supports TRL 6.' },
+      '2.4': { vals: { grant: 148500, turnover: 210000 }, note: 'Turnover from 2025 statements filed with ANAF.' },
+      '2.5': { vals: { profit: 18900, turnover: 210000 }, note: '' },
+      '2.6': { vals: { assets: 340000, debts: 205000 }, note: '' },
+      '2.7': { pick: 0, note: 'Registered March 2019.' },
+      '3.1': { pick: 1, note: 'Indirect costs at 7.4% exceed the 7% cap; reduce by €560.', clar: true },
+    };
+    const items = GRID.flatMap(g => g.items.map(it => ({ ...it, g })));
+    const pts = it => {
+      const s = S[it.id]; if (!s) return null;
+      if (it.type === 'formula') { const v = s.vals || {}; return it.inputs.every(i => v[i.key] > 0) ? it.calc(v) : null; }
+      return s.pick == null ? null : it.options[s.pick].pts;
+    };
+
+    const form = document.getElementById('ws-form');
+    const card = it => {
+      const s = S[it.id] || {};
+      let body;
+      if (it.type === 'formula') {
+        body = `
+          <div class="fx">
+            ${it.inputs.map(i => `<label class="field"><span>${i.label}</span><input type="number" min="0" step="any" inputmode="decimal" data-id="${it.id}" data-k="${i.key}" value="${s.vals?.[i.key] ?? ''}"></label>`).join('')}
+            <div class="fx__out"><small>${esc(it.formula)}</small><b data-out="${it.id}">—</b></div>
+          </div>
+          <div class="bands" data-bands="${it.id}">${it.bands.map(b => `<span>${esc(b.label)} → <b>${esc(b.pts)}</b></span>`).join('')}</div>`;
+      } else {
+        body = `<div class="choices">${it.options.map((o, i) => `
+          <label class="choice${o.pts === 0 && it.reject ? ' choice--reject' : ''}">
+            <input type="radio" name="c${it.id}" value="${i}" data-id="${it.id}" ${s.pick === i ? 'checked' : ''}>
+            <span class="choice__l">${esc(o.label)}</span><b>${o.pts}</b>
+          </label>`).join('')}</div>`;
+      }
+      return `
+        <article class="ev" id="c-${it.id}" style="--c:${it.g.color}">
+          <header class="ev__head">
+            <span class="crit-id">${it.id}</span>
+            <div><h3>${esc(it.title)}</h3><p class="src">${esc(it.source)}</p></div>
+            <div class="ev__pts"><b data-pts="${it.id}">–</b><small>/ ${it.max}</small></div>
+          </header>
+          ${it.reject ? '<span class="tag tag--reject">0 = rejection</span>' : ''}
+          ${it.hint ? `<p class="crit-hint">${esc(it.hint)}</p>` : ''}
+          ${body}
+          <label class="field field--note"><span>Justification <em>required · shown to the applicant in their scorecard</em></span>
+            <textarea rows="3" data-note="${it.id}" placeholder="What in the documents supports this score?">${esc(s.note || '')}</textarea></label>
+          <label class="flag"><input type="checkbox" data-clar="${it.id}" ${s.clar ? 'checked' : ''}> Needs clarification from the applicant</label>
+        </article>`;
+    };
+    form.innerHTML = GRID.map(g => `
+      <section class="ws-grp" id="g-${g.id}" style="--c:${g.color}">
+        <div class="ws-grp__head"><span class="gid">${g.id}</span><div><h2>${g.name}</h2><p class="muted-sm">${g.intro}</p></div><strong data-gsum="${g.id}"></strong></div>
+        ${g.items.map(it => card({ ...it, g })).join('')}
+      </section>`).join('');
+
+    document.getElementById('ws-nav').innerHTML = GRID.map(g => `
+      <div class="wn-grp" style="--c:${g.color}">
+        <a class="wn-g" href="#g-${g.id}"><span class="gid gid--sm">${g.id}</span>${g.short}</a>
+        ${g.items.map(it => `<a class="wn-i" href="#c-${it.id}" data-nav="${it.id}"><i></i><span>${it.id} ${esc(it.title)}</span></a>`).join('')}
+      </div>`).join('');
+
+    const update = () => {
+      let total = 0, done = 0, clar = 0; const flags = [];
+      const gs = {};
+      items.forEach(it => {
+        const p = pts(it), s = S[it.id] || {};
+        gs[it.g.id] = (gs[it.g.id] || 0) + (p || 0);
+        if (p != null) { total += p; done++; }
+        if (s.clar) clar++;
+        if (p === 0 && it.reject) flags.push(`${it.id} scored 0: the application would be rejected.`);
+        document.querySelector(`[data-pts="${it.id}"]`).textContent = p == null ? '–' : p;
+        const nav = document.querySelector(`[data-nav="${it.id}"]`);
+        nav.className = 'wn-i' + (p != null ? ' is-done' : '') + (s.clar ? ' is-clar' : '');
+        if (it.type === 'formula') {
+          const v = s.vals || {}; const ok = it.inputs.every(i => v[i.key] > 0);
+          document.querySelector(`[data-out="${it.id}"]`).textContent = ok ? `${it.show(v)} → ${p} pts` : '—';
+        }
+      });
+      total = Math.round(total * 100) / 100;
+      document.getElementById('total').textContent = total;
+      document.getElementById('ring').setAttribute('stroke-dashoffset', 314.16 * (1 - total / 100));
+      document.getElementById('ring').setAttribute('stroke', total >= THRESHOLD ? '#1BA3A0' : '#FF6B4A');
+      document.getElementById('done-count').textContent = `${done} / ${items.length}`;
+      document.getElementById('clar-count').textContent = clar;
+      document.getElementById('sum-status').innerHTML = flags.length
+        ? '<span class="st st--clar">Would be rejected</span>'
+        : total >= THRESHOLD ? `<span class="st st--done">Above pass mark</span>` : `<span class="st st--todo">${Math.round((THRESHOLD - total) * 100) / 100} below pass mark</span>`;
+      document.getElementById('sum-groups').innerHTML = GRID.map(g => {
+        const v = Math.round(gs[g.id] * 100) / 100;
+        document.querySelector(`[data-gsum="${g.id}"]`).textContent = `${v} / ${g.max}`;
+        return `<div class="sc-row"><span class="gid gid--sm" style="--c:${g.color}">${g.id}</span><span class="sc-name">${g.short}</span>
+          <span class="sc-bar"><i style="width:${v / g.max * 100}%;background:${g.color}"></i></span><b>${v}<small> / ${g.max}</small></b></div>`;
+      }).join('');
+      document.getElementById('flags').innerHTML = flags.map(f => `<p class="flag-msg">${esc(f)}</p>`).join('');
+    };
+
+    form.addEventListener('input', e => {
+      const t = e.target, id = t.dataset.id || t.dataset.note || t.dataset.clar;
+      if (!id) return;
+      S[id] = S[id] || {};
+      if (t.type === 'radio') S[id].pick = +t.value;
+      else if (t.dataset.k) { S[id].vals = S[id].vals || {}; S[id].vals[t.dataset.k] = parseFloat(t.value); }
+      else if (t.dataset.note) S[id].note = t.value;
+      else if (t.dataset.clar) S[id].clar = t.checked;
+      update();
+      const a = document.getElementById('autosave');
+      a.className = 'autosave is-saving'; a.lastChild.textContent = 'Saving…';
+      clearTimeout(window.__sv); window.__sv = setTimeout(() => { a.className = 'autosave'; a.lastChild.textContent = 'All changes saved'; }, 700);
+    });
+
+    const msg = document.getElementById('submit-msg');
+    document.getElementById('btn-submit').addEventListener('click', () => {
+      const missing = items.filter(it => pts(it) == null || !(S[it.id]?.note || '').trim());
+      if (missing.length) {
+        msg.className = 'sum__msg is-warn';
+        msg.innerHTML = `${missing.length} sub-criteria still need a score or a justification. <a href="#c-${missing[0].id}">Go to ${missing[0].id}</a>`;
+        document.getElementById('c-' + missing[0].id).classList.add('ev--miss');
+      } else {
+        msg.className = 'sum__msg is-ok';
+        msg.textContent = 'Evaluation submitted. Scores are locked until reconciliation (prototype, nothing is saved).';
+      }
+    });
+    document.getElementById('btn-save').addEventListener('click', () => {
+      msg.className = 'sum__msg is-ok'; msg.textContent = 'Draft saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (prototype).';
+    });
+    document.getElementById('btn-clar').addEventListener('click', () => {
+      const n = items.filter(it => S[it.id]?.clar).map(it => it.id);
+      msg.className = 'sum__msg is-warn';
+      msg.textContent = n.length ? `A clarification request for ${n.join(', ')} would be sent to the applicant (prototype).` : 'Tick “Needs clarification” on a sub-criterion first.';
+    });
+
+    const t = document.querySelector('.side-toggle'), side = document.getElementById('side');
+    t.addEventListener('click', () => { const o = side.classList.toggle('is-open'); t.setAttribute('aria-expanded', o); });
+    update();
+  }
+  </script>
+</body>
+</html>
