@@ -24,8 +24,8 @@
       <span class="brand-text"><strong>Innovate BI</strong><small>Evaluator portal</small></span>
     </a>
     <nav class="side-nav" aria-label="Evaluator">
-      <a href="evaluator-dashboard.html" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
       <a href="evaluate.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>My evaluations <span class="badge">6</span></a>
+      <a href="evaluator-dashboard.html" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
       <a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Clarifications <span class="badge badge--coral">3</span></a>
       <a href="#"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg>Reconciliation</a>
       <a href="evaluation.html#grid"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Scoring grid</a>
@@ -81,17 +81,6 @@
           <h2 class="panel__title">Due this week</h2>
           <ul class="due" id="due"></ul>
         </section>
-        <section class="panel panel--alert">
-          <h2 class="panel__title">Score gaps over 10 points</h2>
-          <p class="muted-sm">These files go to a third evaluator unless you revise after discussion.</p>
-          <div class="gap"><div><strong>BI-2026-0388</strong><small>Agri-sense Ilfov SRL</small></div><div class="gap__nums"><span>You 58</span><span>E2 71.5</span><b>13.5</b></div></div>
-          <div class="gap"><div><strong>BI-2026-0352</strong><small>Mobilis Labs SRL</small></div><div class="gap__nums"><span>You 80</span><span>E2 68</span><b>12</b></div></div>
-        </section>
-        <section class="panel">
-          <h2 class="panel__title">My submitted scores</h2>
-          <div class="hist" id="hist"></div>
-          <div class="hist__axis"><span>0</span><span>50 pass</span><span>100</span></div>
-        </section>
       </aside>
     </div>
   </div>
@@ -135,11 +124,6 @@
     document.getElementById('due').innerHTML = rows.filter(r => r[5] !== 'done').slice(0, 4).map(r => `
       <li><span class="due__date"><b>${r[8].split(' ')[0]}</b>${r[8].split(' ')[1]}</span><div><strong>${r[0]}</strong><small>${esc(r[1])}</small></div><span class="st ${st[r[5]][1]}">${st[r[5]][0]}</span></li>`).join('');
 
-    const scores = [58, 80, 71, 66, 49, 73, 62, 77, 54, 69, 82, 60, 45, 71, 75];
-    const bins = Array.from({ length: 10 }, (_, i) => scores.filter(s => Math.floor(s / 10) === i).length);
-    const mx = Math.max(...bins);
-    document.getElementById('hist').innerHTML = bins.map((b, i) =>
-      `<span class="${i < 5 ? 'below' : ''}" style="height:${b / mx * 100}%" title="${i * 10}–${i * 10 + 9}: ${b}"></span>`).join('');
 
     const t = document.querySelector('.side-toggle'), side = document.getElementById('side');
     t.addEventListener('click', () => { const o = side.classList.toggle('is-open'); t.setAttribute('aria-expanded', o); });
