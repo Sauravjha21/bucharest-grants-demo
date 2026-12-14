@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evaluate BI-2026-0417 · Innovate BI</title>
+  <title>Evaluate DIG-2026-0417 · Digital BI</title>
   <meta name="claude:search" content="An evaluation workspace mockup where a grant evaluator scores one application one criterion at a time. A collapsible criteria list shows progress, the focused criterion has radio options and a justification box, and a summary panel tracks the live score out of 100. Teal sidebar app layout.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <aside class="side" id="side">
     <a class="brand brand--light" href="index.html">
       <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 19c4-5 7-5 10-1s6 4 10-1" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M8 13V7M12 13V9M16 13V6M20 13V8" stroke="#fff" stroke-width="2"/></svg>
-      <span class="brand-text"><strong>Innovate BI</strong><small>Evaluator portal</small></span>
+      <span class="brand-text"><strong>Digital BI</strong><small>Evaluator portal</small></span>
     </a>
     <nav class="side-nav" aria-label="Evaluator">
       <a href="evaluate.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>My evaluations <span class="badge">6</span></a>
@@ -38,7 +38,7 @@
       <button class="menu-toggle side-toggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
       <div class="ev-app">
         <a href="evaluator-dashboard.html" class="ev-back" aria-label="Back to dashboard">←</a>
-        <div><strong>Smart rehabilitation devices for home recovery</strong><small>BI-2026-0417 · MedTek Recovery SRL · Sector 2, Bucharest · €148,500 · Due 16 Dec</small></div>
+        <div><strong>Integrated ERP, online shop and production tracking</strong><small>DIG-2026-0417 · Atelier Mobila Pantelimon SRL · Pantelimon, Ilfov · €162,000 · Due 16 Dec</small></div>
       </div>
       <span class="coi-chip" title="Conflict-of-interest and confidentiality declaration signed 12 Dec 2026, 09:14">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>No conflict declared</span>
@@ -48,7 +48,7 @@
 
     <div class="ev-grid">
       <nav class="panel crit-nav" aria-label="Evaluation criteria">
-        <div class="crit-nav__head"><h2>Evaluation criteria</h2><span class="count-pill" id="nav-count">0 / 18</span></div>
+        <div class="crit-nav__head"><h2>Evaluation criteria</h2><span class="count-pill" id="nav-count">0 / 16</span></div>
         <div id="acc"></div>
       </nav>
 
@@ -61,7 +61,7 @@
         <p class="esum__pass">Pass mark 50</p>
         <div id="esum-groups"></div>
         <div class="esum__meta">
-          <div><small>Completed</small><b id="done-count">0 / 18</b></div>
+          <div><small>Completed</small><b id="done-count">0 / 16</b></div>
           <div><small>Clarifications</small><b id="clar-count" class="is-coral">0</b></div>
         </div>
         <div id="flags"></div>
@@ -78,11 +78,11 @@
         </button>
         <ul class="docs docs--pop" id="docs-list" hidden>
           <li><span class="doc-ic">PDF</span><div><strong>Application form</strong><small>v3 · 42 pages</small></div></li>
-          <li><span class="doc-ic">PDF</span><div><strong>Annex 7 · Business plan</strong><small>28 pages</small></div></li>
-          <li><span class="doc-ic doc-ic--x">XLS</span><div><strong>Annex 9 · Budget</strong><small>12 cost lines</small></div></li>
+          <li><span class="doc-ic">PDF</span><div><strong>Digital transformation plan</strong><small>24 pages</small></div></li>
+          <li><span class="doc-ic doc-ic--x">XLS</span><div><strong>Annex 3 · Investments and budget</strong><small>14 cost lines</small></div></li>
           <li><span class="doc-ic">PDF</span><div><strong>Financial statements 2025</strong><small>Filed with ANAF</small></div></li>
-          <li><span class="doc-ic">PDF</span><div><strong>Annex 17 · Price offers</strong><small>9 offers</small></div></li>
-          <li><span class="doc-ic">PDF</span><div><strong>TRL test report</strong><small>Lab validation, TRL 6</small></div></li>
+          <li><span class="doc-ic">PDF</span><div><strong>Price offers</strong><small>11 offers</small></div></li>
+          <li><span class="doc-ic">PDF</span><div><strong>Digital maturity assessment</strong><small>EDIH report, Oct 2026</small></div></li>
         </ul>
       </div>
       <div class="ev-foot__nav">
@@ -97,20 +97,20 @@
   {
     // Pre-filled draft so the page opens mid-evaluation.
     const S = {
-      '1.1': { pick: 1, note: 'Main CAEN 2660 (electromedical equipment) is on the eligible list under Health. Classified as high-tech services because the core deliverable is a monitoring service (Form §3.1).' },
-      '1.2': { pick: 0, note: 'Indicators table: baseline 6, target 9 average employees, maintained for 3 years (Form §5.1).' },
-      '1.3': { pick: 1, note: 'Comparable devices exist in Germany and Italy; no Romanian producer identified (Business plan §2.3).' },
-      '2.1': { pick: 0, note: 'All 11 mandatory annexes uploaded, signed and complete.' },
-      '2.2': { pick: 0, note: 'Three letters of intent from clinics in Sector 2 and Voluntari, plus a competitor price comparison (Business plan §4).' },
-      '2.3': { pick: 1, note: 'Lab validation report dated Sep 2026 supports TRL 6.' },
-      '2.4': { vals: { grant: 148500, turnover: 210000 }, note: 'Turnover from 2025 statements filed with ANAF.' },
-      '2.5': { vals: { profit: 18900, turnover: 210000 }, note: 'Net profit and turnover from 2025 statements.' },
-      '2.6': { vals: { assets: 340000, debts: 205000 }, note: 'Balance sheet 2025.' },
-      '2.7': { pick: 0, note: 'Registered March 2019.' },
-      '3.1': { pick: 1, note: 'Indirect costs at 7.4% exceed the 7% cap; reduce by €560.', clar: true },
+      '1.1': { pick: 0, note: 'Assessment by the regional EDIH (Oct 2026) places the company at level 1, basic. The plan targets level 3, intermediate (DMA report p. 4; Plan §2).' },
+      '1.2': { pick: 0, note: 'Orders are taken by phone and tracked in spreadsheets; the plan links each problem to a module and a target (Plan §3, table 2).' },
+      '2.1': { pick: 1, note: 'ERP and B2B/B2C online shop, integrated through the ERP stock module. Production tracking uses barcode scanners only, not IoT.' },
+      '2.2': { pick: 0, note: '18-month timeline with 6 milestones; implementation partner selected after 3 offers (Plan §5).' },
+      '2.3': { pick: 1, note: 'Daily cloud backups and user roles described. No GDPR assessment for the online shop.' },
+      '2.4': { pick: 0, note: '14 of 22 staff to be trained on the ERP; training offer attached (Annex 3, line 9).' },
+      '3.1': { pick: 0, note: 'All mandatory annexes uploaded, signed and complete.' },
+      '3.2': { vals: { grant: 162000, turnover: 410000 }, note: 'Turnover from 2025 statements filed with ANAF.' },
+      '3.3': { vals: { profit: 28700, turnover: 410000 }, note: 'Net profit and turnover from 2025 statements.' },
+      '3.4': { vals: { assets: 520000, debts: 300000 }, note: 'Balance sheet 2025.' },
+      '3.5': { pick: 1, note: 'Only 1 offer for the production scanners (€11,400). Asked for a second offer.', clar: true },
     };
     const items = GRID.flatMap(g => g.items.map(it => ({ ...it, g })));
-    const gname = { A: 'Contribution', B: 'Quality & finances', C: 'Budget', D: 'Horizontal principles' };
+    const gname = { A: 'Digital need', B: 'Solution', C: 'Finances', D: 'Sustainability' };
     let cur = 0;
     const open = new Set(['A']);
 

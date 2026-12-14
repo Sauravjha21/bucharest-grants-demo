@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evaluator dashboard · Innovate BI</title>
+  <title>Evaluator dashboard · Digital BI</title>
   <meta name="claude:search" content="An evaluator dashboard mockup for a demo EU grants portal in Bucharest and Ilfov. Evaluators see their assigned applications, status counts, deadlines, score divergence alerts and a filterable queue table. Teal sidebar app layout.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <aside class="side" id="side">
     <a class="brand brand--light" href="index.html">
       <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 19c4-5 7-5 10-1s6 4 10-1" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M8 13V7M12 13V9M16 13V6M20 13V8" stroke="#fff" stroke-width="2"/></svg>
-      <span class="brand-text"><strong>Innovate BI</strong><small>Evaluator portal</small></span>
+      <span class="brand-text"><strong>Digital BI</strong><small>Evaluator portal</small></span>
     </a>
     <nav class="side-nav" aria-label="Evaluator">
       <a href="evaluate.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>My evaluations <span class="badge">6</span></a>
@@ -85,15 +85,15 @@
   <script>
   {
     const rows = [
-      ['BI-2026-0417', 'MedTek Recovery SRL', 'Smart rehabilitation devices', 'Health', 148500, 'progress', 11, 'eval 65.8', '16 Dec'],
-      ['BI-2026-0421', 'Danubius Robotics SRL', 'Vision-guided sorting cell', 'Advanced materials', 150000, 'todo', 0, '', '18 Dec'],
-      ['BI-2026-0398', 'Pixel & Loom SRL', 'Digital textile pattern studio', 'Creative industries', 92000, 'clar', 14, '', '17 Dec'],
-      ['BI-2026-0409', 'GridWise Energy SRL', 'Microgrid controller for SMEs', 'Clean energy', 137800, 'progress', 6, '', '19 Dec'],
-      ['BI-2026-0388', 'Agri-sense Ilfov SRL', 'Soil sensor network', 'Agri-food tech', 74300, 'done', 18, '58', '—'],
-      ['BI-2026-0352', 'Mobilis Labs SRL', 'Last-mile e-cargo routing', 'Smart mobility', 120000, 'done', 18, '80', '—'],
-      ['BI-2026-0430', 'Securis Data SRL', 'Encrypted backup appliance', 'ICT & digital', 145000, 'todo', 0, '', '22 Dec'],
-      ['BI-2026-0366', 'BioNova Pharma SRL', 'Rapid allergen test kit', 'Health', 150000, 'clar', 9, '', '21 Dec'],
-      ['BI-2026-0341', 'Orbital Bits SRL', 'Satellite data API for insurers', 'Space & security', 110500, 'done', 18, '71', '—'],
+      ['DIG-2026-0417', 'Atelier Mobila Pantelimon SRL', 'ERP, online shop and production tracking', 'Furniture', 162000, 'progress', 11, 'eval 69.4', '16 Dec'],
+      ['DIG-2026-0421', 'Brutăria Cernica SRL', 'Order portal and delivery routing', 'Food production', 68000, 'todo', 0, '', '18 Dec'],
+      ['DIG-2026-0398', 'Clinica Dentară Floreasca SRL', 'Patient records and online booking', 'Health services', 54500, 'clar', 14, '', '17 Dec'],
+      ['DIG-2026-0409', 'Transmix Logistic SRL', 'Fleet tracking and warehouse scanning', 'Logistics', 187000, 'progress', 6, '', '19 Dec'],
+      ['DIG-2026-0388', 'Tipografia Militari SRL', 'Print job automation (RPA)', 'Printing', 96300, 'done', 16, '58', '—'],
+      ['DIG-2026-0352', 'Agroverde Ilfov SRL', 'Farm sensors and cloud ERP', 'Agriculture', 143000, 'done', 16, '80', '—'],
+      ['DIG-2026-0430', 'Studio Arhitectura Cotroceni SRL', 'Cloud BIM and secure file sharing', 'Architecture', 41200, 'todo', 0, '', '22 Dec'],
+      ['DIG-2026-0366', 'Hotel Snagov Lake SRL', 'Booking engine and CRM', 'Hospitality', 77500, 'clar', 9, '', '21 Dec'],
+      ['DIG-2026-0341', 'Metalurgica Chitila SRL', 'Machine monitoring (IoT) and MES', 'Manufacturing', 198500, 'done', 16, '71', '—'],
     ];
     const st = { todo: ['Not started', 'st--todo'], progress: ['In progress', 'st--prog'], clar: ['Clarification', 'st--clar'], done: ['Submitted', 'st--done'] };
     const eur = n => '€' + n.toLocaleString('en-GB');
@@ -103,7 +103,7 @@
           <td><a class="app-id" href="evaluate.html">${r[0]}</a><div class="app-name">${esc(r[1])}</div><div class="muted-sm">${esc(r[2])} · ${r[3]}</div></td>
           <td class="num">${eur(r[4])}</td>
           <td><span class="st ${st[r[5]][1]}">${st[r[5]][0]}</span>${r[5] === 'todo' ? '<small class="need-coi">Sign declaration to start</small>' : ''}</td>
-          <td><span class="prog"><i style="width:${r[6] / 18 * 100}%"></i></span><small class="muted-sm">${r[6]}/18</small></td>
+          <td><span class="prog"><i style="width:${r[6] / 16 * 100}%"></i></span><small class="muted-sm">${r[6]}/16</small></td>
           <td class="num">${r[7].startsWith('eval') ? '<span class="muted-sm">draft ' + r[7].slice(5) + '</span>' : (r[7] || '—')}</td>
           <td class="nowrap">${r[8]}</td>
           <td><a class="row-go" href="evaluate.html" aria-label="${r[5] === 'done' ? 'View' : 'Open'} ${r[0]}">→</a></td>
