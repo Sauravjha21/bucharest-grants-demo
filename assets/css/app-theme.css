@@ -99,3 +99,9 @@ a { color: var(--blue-600); }
 .queue td:first-child { min-width: 200px; }
 .queue th, .queue td { padding-left: 8px; padding-right: 8px; }
 .row-go { width: 36px; height: 36px; }
+
+/* Language switch in the evaluator top bars */
+.lang--app { display: inline-flex; border: 1px solid #b1b4b6; }
+.lang--app a { padding: 4px 9px; font-size: 13px; font-weight: 700; color: #1d4f91; text-decoration: none; }
+.lang--app a[aria-current] { background: #0b2a4a; color: #fff; }
+.lang--app a:focus { outline: 3px solid #ffdd00; outline-offset: 0; }
