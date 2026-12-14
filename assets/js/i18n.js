@@ -3,6 +3,11 @@
 (function () {
   var RO = {
     // Shared
+    'Grant per project': 'Grant pe proiect',
+    '€25,000 – €200,000': '25.000 – 200.000 €',
+    'Up to 90% of eligible costs': 'Până la 90% din costurile eligibile',
+    'Bring advanced digital tools into your business, such as ERP, online sales, cloud services or automation.': 'Introduceți instrumente digitale avansate în firma dumneavoastră, de exemplu ERP, vânzări online, servicii cloud sau automatizare.',
+    'Photo:': 'Foto:',
     'Skip to main content': 'Salt la conținutul principal',
     'Co-funded by the': 'Cofinanțat de',
     'European Union': 'Uniunea Europeană',
@@ -406,6 +411,7 @@
   };
 
   var PATTERNS = [
+    [/^Step (\d)$/, function (m) { return 'Pasul ' + m[1]; }],
     [/^(\d\.\d) (.+) \(up to (\d+) points?\)$/, function (m) { return m[1] + ' ' + tr(m[2]) + ' (până la ' + m[3] + ' puncte)'; }],
     [/^\((\d+) points\)$/, function (m) { return '(' + m[1] + ' de puncte)'; }],
     [/^Next: (\d\.\d) (.+)$/, function (m) { return 'Următorul: ' + m[1] + ' ' + tr(m[2]); }],
