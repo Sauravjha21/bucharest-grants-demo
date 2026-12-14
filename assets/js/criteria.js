@@ -5,7 +5,7 @@ const round2 = v => Math.round(v * 100) / 100;
 
 const GRID = [
   {
-    id: 'A', name: 'Contribution to programme objectives', short: 'Contribution', max: 25, color: '#1BA3A0',
+    id: 'A', name: 'Contribution to programme objectives', short: 'Contribution', max: 25, color: '#1d4f91',
     intro: 'Does the project advance the region’s smart specialisation strategy and create quality jobs?',
     items: [
       { id: '1.1', title: 'Innovation domain', max: 10, reject: true, source: 'Application form · Section 3, Annex 5',
@@ -34,7 +34,7 @@ const GRID = [
     ],
   },
   {
-    id: 'B', name: 'Quality, maturity and financial health', short: 'Quality & finances', max: 51, color: '#134B5F',
+    id: 'B', name: 'Quality, maturity and financial health', short: 'Quality & finances', max: 51, color: '#1d4f91',
     intro: 'Is the project well prepared, is the technology mature, and can the company carry it?',
     items: [
       { id: '2.1', title: 'All required annexes submitted and complete', max: 2, reject: true, source: 'Attached documents list',
@@ -94,7 +94,7 @@ const GRID = [
     ],
   },
   {
-    id: 'C', name: 'Budget and cash flow', short: 'Budget', max: 16, color: '#FF6B4A',
+    id: 'C', name: 'Budget and cash flow', short: 'Budget', max: 16, color: '#1d4f91',
     intro: 'Are costs eligible, justified and affordable over the life of the project?',
     items: [
       { id: '3.1', title: 'Costs correctly classified, caps respected', max: 4, source: 'Annex 9 · Budget',
@@ -109,7 +109,7 @@ const GRID = [
     ],
   },
   {
-    id: 'D', name: 'Horizontal principles', short: 'Horizontal', max: 8, color: '#5B6CF0',
+    id: 'D', name: 'Horizontal principles', short: 'Horizontal', max: 8, color: '#1d4f91',
     intro: 'Does the project respect equal opportunities and sustainable development, and work with research partners?',
     items: [
       { id: '4.1', title: 'Equal opportunities and accessibility', max: 3, source: 'Application form · Section 6',
