@@ -54,25 +54,23 @@
       <nav class="panel crit-nav" aria-label="Evaluation criteria">
         <div class="crit-nav__head"><h2>Evaluation criteria</h2><span class="count-pill" id="nav-count">0 / 18</span></div>
         <div id="acc"></div>
-        <p class="crit-nav__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Select a criterion to view details and evaluate.</p>
       </nav>
 
       <section class="panel focus" id="focus" aria-live="polite"></section>
 
       <aside class="panel esum">
-        <div class="esum__head"><h2>Evaluation summary</h2><span class="st" id="esum-state"></span></div>
+        <div class="esum__head"><h2>Summary</h2><span class="st" id="esum-state"></span></div>
         <div class="esum__total"><strong id="total">0</strong><span>/ 100 points</span></div>
         <div class="esum__track"><i id="total-bar"></i><b style="left:50%" title="Pass mark 50"></b></div>
         <p class="esum__pass">Pass mark 50</p>
         <div id="esum-groups"></div>
         <div class="esum__meta">
-          <div><small>Criteria completed</small><b id="done-count">0 / 18</b></div>
+          <div><small>Completed</small><b id="done-count">0 / 18</b></div>
           <div><small>Clarifications</small><b id="clar-count" class="is-coral">0</b></div>
         </div>
         <div id="flags"></div>
         <button class="btn btn--primary btn--block" type="button" id="btn-submit">Submit evaluation</button>
         <p class="sum__msg" id="submit-msg" role="status"></p>
-        <p class="esum__note">Scores lock on <strong>16 Dec, 17:00</strong>. Evaluator 2’s scores stay hidden until you both submit.</p>
       </aside>
     </div>
 
@@ -150,7 +148,12 @@
     };
     acc.addEventListener('click', e => {
       const h = e.target.closest('[data-g]'), i = e.target.closest('[data-i]');
-      if (h) { const g = h.dataset.g; open.has(g) ? open.delete(g) : open.add(g); renderAcc(); }
+      if (h) {
+        const g = h.dataset.g;
+        if (open.has(g)) { open.clear(); renderAcc(); return; }
+        const first = items.findIndex(it => it.g.id === g && pts(it) == null);
+        go(first >= 0 ? first : items.findIndex(it => it.g.id === g));
+      }
       if (i) go(+i.dataset.i);
     });
 
@@ -182,10 +185,10 @@
         </div>
         <h1>${esc(it.title)}</h1>
         <p class="focus__hint">${esc(it.hint || 'Select the option that best matches the evidence in the application.')}</p>
-        <p class="focus__src">Check in: ${esc(it.source)}</p>
+        <p class="focus__src">Source: ${esc(it.source)}</p>
         ${body}
         <div class="focus__just">
-          <label for="note"><strong>Evaluation justification</strong><span>Explain why you selected this score. This explanation will be visible to the applicant.</span></label>
+          <label for="note"><strong>Evaluation justification</strong></label>
           <textarea id="note" rows="3" maxlength="1000" placeholder="Enter your justification…">${esc(s.note || '')}</textarea>
           <span class="focus__cnt" id="cnt">${(s.note || '').length} / 1000</span>
         </div>
@@ -252,7 +255,7 @@
     const msg = document.getElementById('submit-msg');
     const go = i => {
       cur = Math.max(0, Math.min(items.length - 1, i));
-      open.add(items[cur].g.id);
+      open.clear(); open.add(items[cur].g.id);
       renderAcc(); renderFocus();
       const n = items[cur + 1];
       nextBtn.innerHTML = n ? `Next: ${n.id} ${esc(n.title)} <span aria-hidden="true">→</span>` : 'Review and submit <span aria-hidden="true">→</span>';
